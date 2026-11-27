@@ -186,3 +186,21 @@ To use a real provider instead, replace the `OIDC_*` values with its endpoints a
 | Logout | `POST /auth/signout` with the Bearer header (and `refresh_token`): revoke, `204` | `POST /auth/signout`: revoke, clear cookies, end the provider session |
 | Token visible to client? | Yes | No |
 | PKCE | Yes (client-side) | Yes (server-side) |
+
+## 7. Demo gate
+
+The demo gate is an independent, opt-in gate in front of the web app. It is unrelated to OIDC: set both `DEMO_GATE_USER` and `DEMO_GATE_PASS` in the backend environment to enable it. `AUTH_COOKIE_SECRET` is then required even when `AUTH_ENABLED` is false, because the gate reuses the encrypted-cookie helpers described in section 2.2.
+
+```text
+Browser   → GET /waiting-room/abc
+Backend   → 302 /demo-gate?returnTo=/waiting-room/abc
+Browser   → POST /demo-gate/login with User Name, Password and returnTo
+Backend   → compares with the env values, sets the encrypted HttpOnly `vera-demo-gate` cookie → 303 to returnTo
+Browser   → API and page requests carry the cookie; the middleware verifies it on every request
+```
+
+The cookie is `HttpOnly`, `SameSite=Lax`, `Secure` on HTTPS, scoped to `/`, and expires `DEMO_GATE_COOKIE_MAX_AGE_SECONDS` (default `600`) seconds after sign-in. The expiry is also stored inside the encrypted payload, so an old cookie cannot be replayed. A tampered or expired cookie is treated as signed out: HTML page requests redirect to the gate, other requests get `401`. Requests with a Bearer header skip the gate, so mobile clients are unaffected. The gate middleware rejects origins outside `CORS_ALLOWED_ORIGINS` with `403`, like `authMiddleware`.
+
+`POST /demo-gate/logout` clears the cookie. The banner sign-out button calls it when `DEMO_GATE_ENABLED=true`, and leaving a meeting calls it as well so the gate has to be passed again before rejoining. Set `DEMO_GATE_ENABLED=true` in the frontend environment to show those controls; it is only a UI flag and grants no access.
+
+`DEMO_GATE_USER` / `DEMO_GATE_PASS` are secrets and live in `backend/.env` or the deployment config, never in `env.sh`. See [Configuration](./CONFIGURATION.md#demo-gate-optional) for the full variable list. When both OIDC auth and the demo gate are enabled, both are enforced on web requests and their sign-out actions are separate; enabling only one is recommended.

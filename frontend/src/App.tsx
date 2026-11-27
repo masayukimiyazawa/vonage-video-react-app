@@ -24,6 +24,7 @@ import { BackendLoggingProvider } from './logger/providers';
 import screenShare$ from '@Context/screenShare/screenShare$';
 import LoggerSynchronizer from '@Context/LoggerSynchronizer';
 import { MiniModeProvider } from '@Context/MiniMode';
+import DemoGatePage from './features/DemoGate/DemoGatePage';
 
 const InnerApp = () => {
   return (
@@ -68,6 +69,7 @@ const InnerApp = () => {
           </Route>
 
           <Route path="/goodbye/:roomIdentifier?" element={<GoodBye />} />
+          <Route path="/demo-gate" element={<DemoGatePage />} />
           <Route path="*" element={<LandingPage />} />
           <Route path="/unsupported-browser" element={<UnsupportedBrowserPage />} />
         </Routes>

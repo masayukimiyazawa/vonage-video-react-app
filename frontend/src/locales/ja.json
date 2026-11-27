@@ -1,4 +1,9 @@
 {
+  "demoGate.title": "デモにサインイン",
+  "demoGate.userName": "ユーザー名",
+  "demoGate.password": "パスワード",
+  "demoGate.signIn": "サインイン",
+  "demoGate.error.invalidCredentials": "ユーザー名またはパスワードが正しくありません。",
   "archiveList.archive.createdAt": "作成日時: {{createdAt}}",
   "archiveList.archive.index": "録画 {{index}}",
   "archiveList.download.tooltip": "ファイル {{id}} をダウンロード",

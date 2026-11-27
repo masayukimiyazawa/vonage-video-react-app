@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 import path from 'node:path';
-import type { AuthConfig, Config, FeedbackConfig, LoggerConfig } from '../types/config';
+import type { AuthConfig, ConfigWithDemoGate, FeedbackConfig, LoggerConfig } from '../types/config';
 import AuthConfigSchema from '../middleware/authMiddleware/schemas/AuthConfig.schema';
 import CorsConfigSchema, {
   type CorsConfig,
@@ -8,6 +8,9 @@ import CorsConfigSchema, {
 import { fileURLToPath } from 'node:url';
 import assertCorsMatchesAuth from './assertCorsMatchesAuth';
 import assertSessionKeySecretMatchesAuth from './assertSessionKeySecretMatchesAuth';
+import DemoGateConfigSchema, {
+  type DemoGateConfig,
+} from '../demoGate/config/DemoGateConfig.schema';
 
 /**
  * The runtimeDirectory works different on CJS and ESM
@@ -22,7 +25,7 @@ if (process.env.__IS_CJS__) {
 
 dotenv.config({ path: path.join(runtimeDir, '.env'), override: true });
 
-const loadConfig = (): Config => {
+const loadConfig = (): ConfigWithDemoGate => {
   const provider = process.env.VIDEO_SERVICE_PROVIDER ?? '';
   const sessionKeySecret = process.env.SESSION_KEY_SECRET ?? '';
   const legacySessionKeysEnabled = process.env.LEGACY_SESSION_KEYS_ENABLED !== 'false';
@@ -31,6 +34,7 @@ const loadConfig = (): Config => {
 
   const authConfig = loadAuthConfig();
   const corsConfig = loadCorsConfig();
+  const demoGateConfig = loadDemoGateConfig();
 
   assertCorsMatchesAuth({ authConfig, corsConfig });
   assertSessionKeySecretMatchesAuth({ authConfig, sessionKeySecret });
@@ -67,6 +71,7 @@ const loadConfig = (): Config => {
       ...loggerConfig,
       ...authConfig,
       ...corsConfig,
+      ...demoGateConfig,
       applicationId,
       privateKey,
       provider: 'vonage',
@@ -89,6 +94,7 @@ const loadConfig = (): Config => {
       ...loggerConfig,
       ...authConfig,
       ...corsConfig,
+      ...demoGateConfig,
       apiKey,
       apiSecret,
       provider: 'opentok',
@@ -144,5 +150,27 @@ function loadAuthConfig(): AuthConfig {
     authProviderTimeoutMs: process.env.AUTH_PROVIDER_TIMEOUT_MS,
     authHeaderName: process.env.AUTH_HEADER_NAME,
     authScheme: process.env.AUTH_SCHEME,
+  });
+}
+
+function loadDemoGateConfig(): DemoGateConfig {
+  const userName = process.env.DEMO_GATE_USER ?? '';
+  const password = process.env.DEMO_GATE_PASS ?? '';
+
+  if (!userName || !password) return { enabled: false };
+
+  if (!process.env.AUTH_COOKIE_SECRET) {
+    throw new Error(
+      'AUTH_COOKIE_SECRET is required when DEMO_GATE_USER and DEMO_GATE_PASS are set'
+    );
+  }
+
+  return DemoGateConfigSchema.parse({
+    enabled: true,
+    userName,
+    password,
+    cookieSecret: process.env.AUTH_COOKIE_SECRET,
+    cookieName: process.env.DEMO_GATE_COOKIE_NAME,
+    cookieMaxAgeSeconds: process.env.DEMO_GATE_COOKIE_MAX_AGE_SECONDS,
   });
 }

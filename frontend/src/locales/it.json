@@ -1,4 +1,9 @@
 {
+  "demoGate.title": "Accedi alla demo",
+  "demoGate.userName": "Nome utente",
+  "demoGate.password": "Password",
+  "demoGate.signIn": "Accedi",
+  "demoGate.error.invalidCredentials": "Il nome utente o la password non sono corretti.",
   "archiveList.archive.createdAt": "Creata: {{createdAt}}",
   "archiveList.archive.index": "Registrazione {{index}}",
   "archiveList.download.tooltip": "Scarica file {{id}}",

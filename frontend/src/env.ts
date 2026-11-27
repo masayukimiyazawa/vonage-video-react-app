@@ -53,6 +53,7 @@ const EnvironmentVariablesSchema = z.object({
   SHOW_VIDEO_STATS: boolean({ default: false }),
   BYPASS_WAITING_ROOM: boolean({ default: false }),
   AUTH_ENABLED: boolean({ default: false }),
+  DEMO_GATE_ENABLED: boolean({ default: false }),
   API_URL: z.preprocess((v) => (v === undefined || v === null || v === '' ? '' : v), z.string()),
   TUNNEL_DOMAIN: stringField({ optional: true }),
   MODE: z.preprocess(
@@ -97,6 +98,7 @@ export class Env implements IEnvironmentVariables {
   public SHOW_VIDEO_STATS!: boolean;
   public BYPASS_WAITING_ROOM!: boolean;
   public AUTH_ENABLED!: boolean;
+  public DEMO_GATE_ENABLED!: boolean;
   public API_URL!: string;
   public TUNNEL_DOMAIN!: string | null;
   public MODE!: Mode;

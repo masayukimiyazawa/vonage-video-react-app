@@ -44,6 +44,7 @@ const appEnvKeys = [
   'SHOW_VIDEO_STATS',
   'VONAGE_VIDEO_HOST',
   'AUTH_ENABLED',
+  'DEMO_GATE_ENABLED',
 ] as const;
 
 const vitestConfig: VitestUserConfigInterface = defineVitestConfig({
@@ -189,6 +190,14 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
         },
         '/auth/signout': {
+          target: env.API_URL || 'http://localhost:3345',
+          changeOrigin: true,
+        },
+        '/demo-gate/login': {
+          target: env.API_URL || 'http://localhost:3345',
+          changeOrigin: true,
+        },
+        '/demo-gate/logout': {
           target: env.API_URL || 'http://localhost:3345',
           changeOrigin: true,
         },

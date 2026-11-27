@@ -1,4 +1,9 @@
 {
+  "demoGate.title": "Bei der Demo anmelden",
+  "demoGate.userName": "Benutzername",
+  "demoGate.password": "Passwort",
+  "demoGate.signIn": "Anmelden",
+  "demoGate.error.invalidCredentials": "Benutzername oder Passwort ist falsch.",
   "archiveList.archive.createdAt": "Erstellt: {{createdAt}}",
   "archiveList.archive.index": "Aufzeichnung {{index}}",
   "archiveList.download.tooltip": "Datei {{id}} herunterladen",

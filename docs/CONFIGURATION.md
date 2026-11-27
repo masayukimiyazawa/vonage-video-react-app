@@ -121,6 +121,20 @@ Enables the in-call issue reporting tool to file tickets directly into Jira.
 
 See [Authentication](./AUTHENTICATION.md) for the full authentication guide including all env var details.
 
+#### Demo gate (optional)
+
+A shared username/password gate in front of the web app. It is enabled when **both** `DEMO_GATE_USER` and `DEMO_GATE_PASS` are set. Bearer requests from mobile apps skip it.
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `DEMO_GATE_USER` | ✅ when the gate is on | User Name users must enter |
+| `DEMO_GATE_PASS` | ✅ when the gate is on | Password users must enter |
+| `AUTH_COOKIE_SECRET` | ✅ when the gate is on | Reused to encrypt the HttpOnly gate cookie (32 random bytes, base64, from `yarn generate:secret`) |
+| `DEMO_GATE_COOKIE_NAME` | | Cookie name, default `vera-demo-gate` (in `env.defaults.sh`) |
+| `DEMO_GATE_COOKIE_MAX_AGE_SECONDS` | | Cookie lifetime in seconds, default `600` (in `env.defaults.sh`) |
+
+Set the frontend flag `DEMO_GATE_ENABLED=true` alongside it so the sign-in page and the banner sign-out button are shown.
+
 ### Frontend (`app-config.json` → `env.sh`)
 
 Frontend settings control the browser application. They define which features are visible, which defaults are applied when a participant joins, and how the app connects to the backend.
@@ -159,7 +173,7 @@ The generator maps each key to its `env.sh` variable, joins lists with `|`, and 
 #### Things to know about the mapping
 
 - **Layout mode value.** The shared schema uses `activeSpeaker` for `meetingRoomSettings.defaultLayoutMode`; the generator translates it to the web app's `active-speaker` in `env.sh`. Set `activeSpeaker` or `grid` in `app-config.json`.
-- **Web-only settings.** A few frontend variables are not part of the shared cross-platform schema (the schema only allows boolean feature toggles as extra keys), so they do not live in `app-config.json`. They live in the hand-maintained [`env.defaults.sh`](../env.defaults.sh), which `env.sh` sources: `PUBLISHER_MAX_RESOLUTION`, `NOTIFICATION_DURATION_MS`, `MIN_CUSTOM_VIDEO_BITRATE_BPS`, `MAX_CUSTOM_VIDEO_BITRATE_BPS`, and `SUPPORTED_FRAME_RATES`.
+- **Web-only settings.** A few frontend variables are not part of the shared cross-platform schema (the schema only allows boolean feature toggles as extra keys), so they do not live in `app-config.json`. They live in the hand-maintained [`env.defaults.sh`](../env.defaults.sh), which `env.sh` sources: `PUBLISHER_MAX_RESOLUTION`, `NOTIFICATION_DURATION_MS`, `MIN_CUSTOM_VIDEO_BITRATE_BPS`, `MAX_CUSTOM_VIDEO_BITRATE_BPS`, `SUPPORTED_FRAME_RATES`, and `DEMO_GATE_ENABLED`.
 - **Network settings.** `API_URL`, `TUNNEL_DOMAIN`, and `VONAGE_VIDEO_HOST` are **not** generated from `app-config.json` by `yarn sync:env`. They are runtime/environment values, so set them via [`frontend/.env`](../frontend/.env.example) (which layers over `env.sh`) or by exporting them in your shell before running the app. See the [Network](#network) table below.
 
 #### Value types

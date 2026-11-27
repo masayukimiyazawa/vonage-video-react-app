@@ -37,3 +37,11 @@ export OIDC_SCOPES="${OIDC_SCOPES:-openid profile email offline_access}"
 # Request header and scheme that carry a Bearer token (mobile clients).
 export AUTH_HEADER_NAME="${AUTH_HEADER_NAME:-authorization}"
 export AUTH_SCHEME="${AUTH_SCHEME:-Bearer}"
+
+# Demo gate (backend only). Enabled when both DEMO_GATE_USER and DEMO_GATE_PASS are set in
+# backend/.env or the deployment config. It reuses AUTH_COOKIE_SECRET to encrypt its cookie.
+export DEMO_GATE_COOKIE_NAME="${DEMO_GATE_COOKIE_NAME:-vera-demo-gate}"
+export DEMO_GATE_COOKIE_MAX_AGE_SECONDS="${DEMO_GATE_COOKIE_MAX_AGE_SECONDS:-600}"
+# Web UI flag for the gate page and the banner sign-out button. Set it alongside the backend gate;
+# it never grants access on its own.
+export DEMO_GATE_ENABLED="${DEMO_GATE_ENABLED:-false}"

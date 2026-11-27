@@ -6,6 +6,7 @@ import BannerLanguage from '../BannerLanguage';
 import BannerLogout from '../BannerLogout';
 import { env } from '../../env';
 import isSignedIn from '../../utils/isSignedIn';
+import DemoGateLogoutButton from '../../features/DemoGate/DemoGateLogoutButton';
 
 /**
  * Banner Component
@@ -15,6 +16,9 @@ import isSignedIn from '../../utils/isSignedIn';
  * @returns {ReactElement} - the banner component.
  */
 const Banner = (): ReactElement => {
+  const hasOidcLogout = env.AUTH_ENABLED && isSignedIn();
+  const hasDemoGateLogout = env.DEMO_GATE_ENABLED;
+
   return (
     <Header
       appBarProps={{
@@ -27,9 +31,10 @@ const Banner = (): ReactElement => {
       </div>
 
       <div className="bg-vera-surface vera-desktop:bg-vera-background! flex-1 max-sm:p-6 p-10 flex justify-end items-center gap-4 h-full">
-        {env.AUTH_ENABLED && isSignedIn() && (
+        {(hasOidcLogout || hasDemoGateLogout) && (
           <>
-            <BannerLogout />
+            {hasOidcLogout && <BannerLogout />}
+            {hasDemoGateLogout && <DemoGateLogoutButton />}
             <Divider orientation="vertical" flexItem variant="middle" />
           </>
         )}

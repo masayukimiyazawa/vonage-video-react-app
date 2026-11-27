@@ -30,8 +30,10 @@ export type OpentokConfig = {
 };
 
 export type { AuthConfig } from '../middleware/authMiddleware/schemas/AuthConfig.schema';
+export type { DemoGateConfig } from '../demoGate/config/DemoGateConfig.schema';
 
 import type { AuthConfig } from '../middleware/authMiddleware/schemas/AuthConfig.schema';
+import type { DemoGateConfig } from '../demoGate/config/DemoGateConfig.schema';
 import type { CorsConfig } from '../middleware/corsMiddleware/schemas/CorsConfig.schema';
 
 export type Config = (VonageConfig | OpentokConfig) &
@@ -42,3 +44,5 @@ export type Config = (VonageConfig | OpentokConfig) &
     sessionKeySecret: string;
     legacySessionKeysEnabled: boolean;
   };
+
+export type ConfigWithDemoGate = Config & DemoGateConfig;

@@ -15,6 +15,7 @@ function renderBanner() {
 describe('Banner', () => {
   afterEach(() => {
     env.AUTH_ENABLED = false;
+    env.DEMO_GATE_ENABLED = false;
     document.cookie = 'vera-session-signed-in=; max-age=0';
   });
 
@@ -40,5 +41,13 @@ describe('Banner', () => {
     renderBanner();
 
     expect(!!screen.queryByTestId('banner-logout')).toBe(isShown);
+  });
+
+  it('shows the demo gate sign-out action when the gate is enabled', () => {
+    env.DEMO_GATE_ENABLED = true;
+
+    renderBanner();
+
+    expect(screen.getByTestId('demo-gate-logout')).toBeInTheDocument();
   });
 });

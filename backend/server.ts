@@ -17,6 +17,7 @@ import {
   rateLimitMiddleware,
 } from './middleware';
 import logAuthFeatures from './middleware/authMiddleware/helpers/logAuthFeatures';
+import { demoGateMiddleware } from './demoGate';
 import readCallbackPath from './routes/auth/helpers/readCallbackPath';
 import { SIGN_IN_PATH, SIGN_OUT_PATH } from './routes/auth/constants';
 
@@ -54,6 +55,8 @@ app.use(corsMiddleware());
 // Trust only the immediate reverse proxy.
 // Avoid `true` because clients can spoof X-Forwarded-For and bypass IP rate limits.
 app.set('trust proxy', 1);
+
+app.use(demoGateMiddleware());
 
 app.use('/v2', authMiddleware({ mode: 'optional' }), videoRouter);
 
